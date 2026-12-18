@@ -25,8 +25,9 @@ import { TestCasesView } from './features/testcases';
 import { TestRunsView } from './features/runs';
 import { QuickCaptureModal, ReportsView } from './features/reports';
 import { SettingsView } from './features/settings';
+import { MondayWorkspaceView } from './features/monday/MondayWorkspaceView';
 
-type ActiveSection = 'bugs' | 'testcases' | 'runs' | 'reports' | 'settings';
+type ActiveSection = 'bugs' | 'testcases' | 'runs' | 'reports' | 'settings' | 'monday';
 
 interface NavItem {
   id: ActiveSection;
@@ -36,6 +37,12 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  {
+    id: 'monday',
+    label: 'Monday · CP',
+    description: 'Cards do CP, épicos e stories via MCP, com revisão antes de criar.',
+    icon: Layers,
+  },
   {
     id: 'bugs',
     label: 'Board de Bugs',
@@ -288,6 +295,8 @@ export default function App() {
             <TestRunsView theme={theme} onNavigateToBugs={() => setActiveSection('bugs')} />
           ) : activeSection === 'reports' ? (
             <ReportsView theme={theme} />
+          ) : activeSection === 'monday' ? (
+            <MondayWorkspaceView theme={theme} />
           ) : (
             <div className="space-y-4">
               {settingsNotice && (

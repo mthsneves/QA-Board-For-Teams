@@ -45,7 +45,7 @@ export interface BugCard {
   actual_result: string;
   external_ticket_url: string;
   external_ticket_key: string;
-  external_provider: '' | 'jira' | 'azure_devops';
+  external_provider: '' | 'jira' | 'azure_devops' | 'monday';
   external_status: string;
   reopened_count: number;
   test_run_item_id: string | null;
@@ -68,7 +68,7 @@ export interface BugInput {
   actual_result: string;
   external_ticket_url: string;
   external_ticket_key?: string;
-  external_provider?: '' | 'jira' | 'azure_devops';
+  external_provider?: '' | 'jira' | 'azure_devops' | 'monday';
   external_status?: string;
   test_run_item_id?: string | null;
   exploratory_session_id?: string | null;
